@@ -220,7 +220,8 @@ function Postal_OpenAll:ProcessNext()
 			-- Skip mail with attachments according to user options
 			if msgItem and Postal.db.profile.OpenAll.Postmaster and sender
 			   and (sender:find(L["The Postmaster"]) 	-- unlooted items (npc=34337)
-			     or sender:find(L["Thaumaturge Vashreen"]))	-- bonus roll w/ bags full (npc=54441)
+			     or sender:find(L["Thaumaturge Vashreen"])	-- bonus roll w/ bags full (npc=54441)
+			     or sender:find(L["Customer Support"]))	-- HoT: rewards such as dungeon challenges
 			   then
 				-- open attachments below
 			elseif openAllOverride or Postal.db.profile.OpenAll.Attachments then

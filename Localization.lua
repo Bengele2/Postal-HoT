@@ -136,6 +136,7 @@ L["Skipping"] = true
 L["Some Messages May Have Been Skipped."] = true
 L["Thaumaturge Vashreen"] = true
 L["The Postmaster"] = true
+L["Customer Support"] = true
 L["There are %i more messages not currently shown."] = true
 L["There are %i more messages not currently shown. More should become available in %i seconds."] = true
 L["Trade Goods"] = true

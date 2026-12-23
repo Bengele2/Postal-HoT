@@ -35,6 +35,16 @@ handling, contacts management, autocomplete, mail forwarding, and more.
 This repository is a **backport of Postal v4.3.0 from WotLK Classic to WoW
 3.3.5a (WotLK client)**.
 
+### Hour of Twilight
+
+This version is adapted to the Hour of Twilight (HoT) client. Changes from the 3.3.5a backport:
+
+- BlackBook shows archetypes (name and colour) instead of WotLK classes for alts and guild members, and no longer errors on names without a class colour.
+- Alts are saved with their archetype, since `UnitClass` can return a stale stock class on HoT.
+- OpenAll's "Open mail from the Postmaster" option also opens item mail from Customer Support (e.g. dungeon challenge rewards).
+
+Edits in the code are marked `-- HoT:`.
+
 ### Features
 
 - 📬 **OpenAll** — open mail of selected types (AH, with attachments, etc.). Shift-click - no filters.

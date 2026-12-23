@@ -22,6 +22,28 @@ local Postal_BlackBook_Autocomplete_Flags = {
 	exclude = AUTOCOMPLETE_FLAG_BNET,
 }
 
+-- HoT: Hour of Twilight is classless. A player's "class" is their archetype.
+local isHoT = type(GetUnitSubclass) == "function"
+
+-- Returns "(level class)", colored by class (or HoT archetype) when a color is known.
+-- class is a class token, or on HoT an archetype id saved for alts.
+local function ClassText(level, class, className)
+	local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[class] or RAID_CLASS_COLORS[class]
+	if isHoT then
+		local id = tonumber(class)
+		if id then
+			clr = GetTimewalkerSubclassColor(id)
+			className = GetTimewalkerSubclassStr(id)
+		elseif not clr and class then
+			local ok, hotClr = pcall(GetTimewalkerSubclassColor, class)
+			clr = ok and type(hotClr) == "table" and hotClr or nil
+		end
+	end
+	local text = ("(%s %s)"):format(level or "", className or LOCALIZED_CLASS_NAMES_MALE[class] or class or "")
+	if not clr then return text end
+	return ("|cff%.2x%.2x%.2x%s|r"):format(clr.r*255, clr.g*255, clr.b*255, text)
+end
+
 
 
 function Postal_BlackBook:OnEnable()
@@ -120,6 +142,8 @@ function Postal_BlackBook:AddAlt()
 	local player = UnitName("player")
 	local level = UnitLevel("player")
 	local _, class = UnitClass("player")
+	-- HoT: UnitClass can return a stale stock class; save the archetype id instead.
+	if isHoT then class = GetUnitSubclass("player") or 12 end
 	if not realm or not faction or not player or not level or not class then return end
 	local namestring = ("%s|%s|%s|%s|%s"):format(player, realm, faction, level, class)
 	local db = Postal.db.global.BlackBook.alts
@@ -534,8 +558,7 @@ function Postal_BlackBook.BlackBookMenu(self, level)
 				for i = 1, numAltsOnList do
 					local p, r, f, l, c = strsplit("|", db[i])
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s |cff%.2x%.2x%.2x(%d %s)|r", p, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s %s", p, ClassText(l, c))
 					else
 						info.text = p
 					end
@@ -575,8 +598,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 					local pr = p.."-"..r
 					if (pr ~= plre ) then
 						if l and c then
-							local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-							info.text = format("%s-%s-%s |cff%.2x%.2x%.2x(%d %s)|r", p, r, f, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+							info.text = format("%s-%s-%s %s", p, r, f, ClassText(l, c))
 						else
 							info.text = ("%s-%s-%s"):format(p, r, f)
 						end
@@ -644,8 +666,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 			local numFriends = GetNumGuildMembers(true)
 			for i = 1, numFriends do
 				local name, rank, rankIndex, level, class, zone, note, officernote, online, status, classFileName, achievementPoints, achievementRank, isMobile, canSoR = GetGuildRosterInfo(i)
-				local c = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[classFileName] or RAID_CLASS_COLORS[classFileName]
-				sorttable[i] = format("%s |cffffd200(%s)|r |cff%.2x%.2x%.2x(%d %s)|r", name, rank, c.r*255, c.g*255, c.b*255, level, class)
+				sorttable[i] = format("%s |cffffd200(%s)|r %s", name, rank, ClassText(level, classFileName, class)) -- HoT: archetypes may have no class color
 			end
 			for i = #sorttable, numFriends+1, -1 do
 				sorttable[i] = nil
@@ -690,8 +711,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 						p = all and p.."-"..r or p
 					end
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s |cff%.2x%.2x%.2x(%d %s)|r", p, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s %s", p, ClassText(l, c))
 					else
 						info.text = p
 					end
@@ -710,8 +730,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 				local p, r, f, l, c = strsplit("|", db[i])
 					p = all and p.."-"..r or p
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s |cff%.2x%.2x%.2x(%d %s)|r", p, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s %s", p, ClassText(l, c))
 					else
 						info.text = p
 					end
@@ -733,8 +752,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 				if (p ~= player or r ~= realm or f ~= faction) or all then
 					p = all and p.."-"..r.."-"..f or p
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s |cff%.2x%.2x%.2x(%d %s)|r", p, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s %s", p, ClassText(l, c))
 					else
 						info.text = p
 					end
@@ -755,8 +773,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 				local pr = p.."-"..r
 				if (pr ~= plre ) then
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s |cff%.2x%.2x%.2x(%d %s)|r", p, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s %s", p, ClassText(l, c))
 					else
 						info.text = p
 					end
@@ -790,8 +807,7 @@ elseif UIDROPDOWNMENU_MENU_VALUE == "allalt" then
 				local pr = p.."-"..r
 				if (pr ~= plre ) then
 					if l and c then
-						local clr = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[c] or RAID_CLASS_COLORS[c]
-						info.text = format("%s-%s-%s |cff%.2x%.2x%.2x(%d %s)|r", p, r, f, clr.r*255, clr.g*255, clr.b*255, l, LOCALIZED_CLASS_NAMES_MALE[c])
+						info.text = format("%s-%s-%s %s", p, r, f, ClassText(l, c))
 					else
 						info.text = ("%s-%s-%s"):format(p, r, f)
 					end
