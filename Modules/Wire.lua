@@ -22,17 +22,24 @@ c = gsub(c, "%%d", "%%d+")
 
 function Postal_Wire:OnEnable()
 	local module = self or Postal_Wire
-	if module:IsHooked("onValueChangedFunc") then
-		module:Unhook("onValueChangedFunc")
+	module:UnhookAll()
+	if SendMailMoney and SendMailMoney.onValueChangedFunc then
+		module:SecureHook(SendMailMoney, "onValueChangedFunc")
+	else
+		-- HoT: SendMailMoney has no onValueChangedFunc; watch the coin edit boxes instead.
+		local name = SendMailMoney and SendMailMoney:GetName() or "SendMailMoney"
+		for _, coin in ipairs({"Gold", "Silver", "Copper"}) do
+			local box = _G[name..coin]
+			if box then
+				module:HookScript(box, "OnTextChanged", "onValueChangedFunc")
+			end
+		end
 	end
-	module:SecureHook(SendMailMoney, "onValueChangedFunc")
 end
 
 function Postal_Wire:OnDisable()
 	local module = self or Postal_Wire
-	if module:IsHooked("onValueChangedFunc") then
-		module:Unhook("onValueChangedFunc")
-	end
+	module:UnhookAll()
 end
 
 function Postal_Wire:onValueChangedFunc()
