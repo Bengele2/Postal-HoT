@@ -1,4 +1,4 @@
-# Postal v4.3.0 — WotLK 3.3.5 backport
+# Postal v4.3.0 — Hour of Twilight port
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/4cb79011-1734-45c6-a541-cccbeaff0f52" alt="Postal icon" width="64" height="64"/>
@@ -32,8 +32,9 @@
 **Postal** improves the default mailbox interface with tools for bulk mail
 handling, contacts management, autocomplete, mail forwarding, and more.
 
-This repository is a **backport of Postal v4.3.0 from WotLK Classic to WoW
-3.3.5a (WotLK client)**.
+This repository is the **Hour of Twilight port of Postal v4.3.0**, maintained by
+**Bengele2**. It is based on Keoo's [backport to WoW 3.3.5a](https://github.com/Keoo88/Postal-3.3.5-backport)
+of Postal v4.3.0 from WotLK Classic.
 
 ### Hour of Twilight
 
@@ -64,7 +65,7 @@ Edits in the code are marked `-- HoT:`.
 
 1. Download the latest release (or clone this repository).
 2. Extract the archive.
-3. **Important:** GitHub ZIP extracts as `Postal-3.3.5-backport-master`.
+3. **Important:** GitHub ZIP extracts as `Postal-HoT-master`.
    Rename it to **`Postal`**. WoW requires the folder name to match the addon.
 4. Move the `Postal` folder into:
    ```
@@ -127,10 +128,11 @@ Released under the terms of the original Postal license (MIT).
 
 ### Credits
 
+- Hour of Twilight port and maintainer: **Bengele2**
 - Original addon: **Xinhuan**
 - Contributors: Ammo, Rabbit, Grennon, Mikk, oscarucb, Jonny, Mr.Mole
 - WotLK 3.3.5 backport: **Keoo**
-- Discord: https://discord.gg/sKpJbUrsvR
+- Discord (3.3.5 backport): https://discord.gg/sKpJbUrsvR
 - Libraries: LibStub, CallbackHandler-1.0, AceAddon-3.0, AceEvent-3.0,
   AceDB-3.0, AceHook-3.0, AceLocale-3.0
 
@@ -183,7 +185,7 @@ Released under the terms of the original Postal license (MIT).
 
 1. Скачайте последний релиз (или клонируйте репозиторий).
 2. Распакуйте архив.
-3. **Важно:** GitHub ZIP распаковывается в `Postal-3.3.5-backport-master`.
+3. **Важно:** GitHub ZIP распаковывается в `Postal-HoT-master`.
    Переименуйте папку в **`Postal`**. WoW требует точного совпадения имени
    папки с названием аддона.
 4. Переместите папку `Postal` в:
@@ -247,9 +249,10 @@ Released under the terms of the original Postal license (MIT).
 
 ### Благодарности
 
+- Порт для Hour of Twilight и сопровождение: **Bengele2**
 - Оригинальный аддон: **Xinhuan**
 - Участники: Ammo, Rabbit, Grennon, Mikk, oscarucb, Jonny, Mr.Mole
 - Бэкпорт под WotLK 3.3.5: **Keoo**
-- Discord: https://discord.gg/sKpJbUrsvR
+- Discord (бэкпорт 3.3.5): https://discord.gg/sKpJbUrsvR
 - Библиотеки: LibStub, CallbackHandler-1.0, AceAddon-3.0, AceEvent-3.0,
   AceDB-3.0, AceHook-3.0, AceLocale-3.0
