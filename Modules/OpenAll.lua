@@ -5,7 +5,7 @@ Postal_OpenAll.description = L["A button that collects all attachments and coins
 Postal_OpenAll.description2 = L[ [[|cFFFFCC00*|r Simple filters are available for various mail types.
 |cFFFFCC00*|r Shift-Click the Open All button to override the filters and take ALL mail.
 |cFFFFCC00*|r OpenAll will never delete any mail (mail without text is auto-deleted by the game when all attached items and gold are taken).
-|cFFFFCC00*|r OpenAll will skip CoD mails and mails from Blizzard.
+|cFFFFCC00*|r OpenAll will skip CoD mails.
 |cFFFFCC00*|r Disable the Verbose option to stop the chat spam while opening mail.]] ]
 
 -- luacheck: globals InboxFrame
@@ -204,10 +204,10 @@ function Postal_OpenAll:ProcessNext()
 			end
 		end
 
-		local sender, msgSubject, msgMoney, msgCOD, _, msgItem, _, _, msgText, _, isGM = select(3, GetInboxHeaderInfo(mailIndex))
+		local sender, msgSubject, msgMoney, msgCOD, _, msgItem, _, _, msgText = select(3, GetInboxHeaderInfo(mailIndex))
 
-		-- Skip mail if it contains a CoD or if its from a GM
-		if (msgCOD and msgCOD > 0) or (isGM) then
+		-- Skip mail if it contains a CoD
+		if msgCOD and msgCOD > 0 then
 			skipFlag = true
 			mailIndex = mailIndex - 1
 			attachIndex = ATTACHMENTS_MAX_RECEIVE

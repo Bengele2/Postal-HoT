@@ -6,7 +6,7 @@ Postal_Select.description2 = L[ [[|cFFFFCC00*|r Selected mail will be batch open
 |cFFFFCC00*|r You can Shift-Click 2 checkboxes to mass select every mail between the 2 checkboxes.
 |cFFFFCC00*|r You can Ctrl-Click a checkbox to mass select or unselect every mail from that sender.
 |cFFFFCC00*|r Select will never delete any mail (mail without text is auto-deleted by the game when all attached items and gold are taken).
-|cFFFFCC00*|r Select will skip CoD mails and mails from Blizzard.
+|cFFFFCC00*|r Select will skip CoD mails.
 |cFFFFCC00*|r Disable the Verbose option to stop the chat spam while opening mail.]] ]
 
 -- luacheck: globals InboxFrame
@@ -281,7 +281,7 @@ function Postal_Select:ProcessNext()
 	end
 
 	if mailIndex > 0 then
-		local msgSubject, msgMoney, msgCOD, _, msgItem, _, wasReturned, msgText, canReply, isGM = select(4, GetInboxHeaderInfo(mailIndex))
+		local msgSubject, msgMoney, msgCOD, _, msgItem, _, wasReturned, msgText, canReply = select(4, GetInboxHeaderInfo(mailIndex))
 
 		if currentMode == 1 then
 			-- Open mode
@@ -329,8 +329,8 @@ function Postal_Select:ProcessNext()
 				end
 			end
 
-			-- Skip mail if it contains a CoD or if its from a GM
-			if (msgCOD and msgCOD > 0) or (isGM) then
+			-- Skip mail if it contains a CoD
+			if msgCOD and msgCOD > 0 then
 				skipFlag = true
 				selectedMail[mailIndex] = nil
 				mailIndex = mailIndex - 1
